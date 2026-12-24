@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 const roots = ['src', 'scripts', 'docs', '.github'];
 const files = ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md',
   'CHANGELOG.md', 'package.json', 'package-lock.json', 'server.js', 'Dockerfile', 'docker-compose.yml', 'Caddyfile',
-  'svelte.config.js', 'tsconfig.json', 'vite.config.ts', 'drizzle.config.ts', '.env.example', '.dockerignore', '.gitignore',
+  'tsconfig.json', 'vite.config.ts', 'drizzle.config.ts', '.env.example', '.dockerignore', '.gitignore',
   '.editorconfig', '.gitattributes', '.nvmrc', 'static/favicon.svg'];
 function walk(dir) {
   for (const item of readdirSync(dir)) {
