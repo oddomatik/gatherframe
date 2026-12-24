@@ -5,11 +5,48 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # Group compatible-version bumps so weekly maintenance stays reviewable as one
+    # PR per group. Major versions are deliberately left ungrouped: they arrive as
+    # individual pull requests with their own migration notes, as SvelteKit 3 did.
+    groups:
+      dev-toolchain:
+        patterns:
+          - '@sveltejs/*'
+          - '@types/*'
+          - '@tailwindcss/*'
+          - svelte
+          - svelte-check
+          - tailwindcss
+          - typescript
+          - vite
+          - vitest
+          - drizzle-kit
+        update-types:
+          - minor
+          - patch
+      runtime-patch:
+        dependency-type: production
+        update-types:
+          - patch
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      actions:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
+    groups:
+      docker-base:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch

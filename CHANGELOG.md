@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Dependency security maintenance: in-range updates clear seven advisories
+  (zod, sharp, vite, source-map-js, cross-spawn and transitive copies), and
+  vitest moves to 5.1.2, which removes the `@vitest/mocker` path-traversal and
+  tinypool advisories entirely. `@types/node` now matches the supported Node
+  range. One high advisory remains in `@sveltejs/kit`; it has no 2.x fix and
+  requires the SvelteKit 3 toolchain (Vite 8, vite-plugin-svelte 7, TypeScript
+  7, adapter-node 6). No runtime dependency or application behaviour changes.
+
 - Read-only self-hosting doctor with actionable private owner setup, storage,
   database, local HTTP and recovery guidance; structured output omits secrets
   and identities and never changes installation state.
