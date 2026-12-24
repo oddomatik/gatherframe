@@ -3,12 +3,32 @@
 ## Unreleased
 
 - Dependency security maintenance: in-range updates clear seven advisories
-  (zod, sharp, vite, source-map-js, cross-spawn and transitive copies), and
-  vitest moves to 5.1.2, which removes the `@vitest/mocker` path-traversal and
-  tinypool advisories entirely. `@types/node` now matches the supported Node
-  range. One high advisory remains in `@sveltejs/kit`; it has no 2.x fix and
-  requires the SvelteKit 3 toolchain (Vite 8, vite-plugin-svelte 7, TypeScript
-  7, adapter-node 6). No runtime dependency or application behaviour changes.
+  (zod, sharp, vite, source-map-js, cross-spawn and transitive copies), vitest
+  moves to 5.1.2, and SvelteKit moves to 3.7.0. Together these clear every high
+  and critical advisory — `npm audit --audit-level=high` passes again with no
+  high or critical findings. `@types/node` now matches the supported Node range.
+
+- Toolchain: SvelteKit 3 with Vite 8, `@sveltejs/vite-plugin-svelte` 7,
+  `@sveltejs/adapter-node` 6, TypeScript 6 and Svelte 5.63. Node 22.17 or newer
+  is required. Project configuration moves out of `svelte.config.js` into the
+  `sveltekit()` Vite plugin, and `tsconfig.json` extends `$app/tsconfig`. `$lib`
+  is no longer generated; it keeps working through the plugin's `alias` option,
+  which SvelteKit deprecates, so moving to `#lib` subpath imports is a
+  follow-up. No schema, data or configuration-file change for installs.
+
+- Upgrade note for non-browser API clients: SvelteKit 3 rejects a
+  POST/PUT/PATCH/DELETE request that carries no `Origin` header, or carries one
+  that is neither the app's own origin nor a trusted one, when the content type
+  is absent, form-encoded or `text/ping` — with 403 before application hooks
+  run. Browser requests, JSON requests and the app's own same-origin guard are
+  unaffected. A script or tool that writes to the admin API must now send
+  `Origin`, or a non-form content type such as `application/json`. The self-host
+  smoke rehearsal asserts both the framework refusal and the unchanged 401.
+
+- `cover-images.test.ts` disables sharp's path-keyed operation cache. The suite
+  rewrites the same source file between tests, and under the faster SvelteKit 3
+  test run libvips returned the previous decode: the file on disk was the
+  300x500 fixture while sharp reported the earlier 2560x1709 source.
 
 - Read-only self-hosting doctor with actionable private owner setup, storage,
   database, local HTTP and recovery guidance; structured output omits secrets

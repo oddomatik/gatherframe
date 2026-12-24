@@ -34,7 +34,11 @@ try {
   await boot({ SETUP_ENABLED: undefined });
   assert.equal((await req('/setup')).status, 404);
   const pending = await req('/admin/login'); assert.equal(pending.status, 200); assert.match(await pending.text(), /being set up/);
-  assert.equal((await req('/admin/api/events/1/upload', { method: 'PUT' })).status, 401);
+  // SvelteKit 3 rejects a mutating request that carries no `Origin` header before the app's
+  // own hook runs, so this is a 403 from the framework rather than the 401 from auth.
+  // With a same-origin header the request reaches auth and is refused as before.
+  assert.equal((await req('/admin/api/events/1/upload', { method: 'PUT' })).status, 403);
+  assert.equal((await req('/admin/api/events/1/upload', { method: 'PUT', headers: { origin: base } })).status, 401);
   console.log('PASS fresh instance is unclaimable until setup is explicitly enabled');
   const doctor = (overrides = {}) => {
     const result = spawnSync(process.execPath, ['scripts/doctor.mjs','--json'], { env:{...env,...overrides}, encoding:'utf8', timeout:20000 });

@@ -47,7 +47,7 @@ automatic media migration, or complete hosted backup service. See the [roadmap](
 
 ## Quick start: Docker Compose
 
-Requires Docker Engine with Compose, Node.js 22 or 24 **only for the optional configuration generator**,
+Requires Docker Engine with Compose, Node.js 22.17 or newer (or 24) **only for the optional configuration generator**,
 and enough disk for your photos, previews and temporary ZIPs. Linux amd64 is the verified container target.
 Clone or download this repository, then run from its root:
 
@@ -96,7 +96,7 @@ To run your own separate demonstration instance, see [demo mode](docs/demo.md).
 
 ## Development
 
-Use Node.js 22 LTS (see `.nvmrc`) or 24, npm, Perl and tar. The Docker image includes its runtime dependencies.
+Use Node.js 22.17 or newer (see `.nvmrc`) or 24, npm, Perl and tar. The Docker image includes its runtime dependencies.
 
 ```sh
 npm ci

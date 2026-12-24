@@ -1,8 +1,7 @@
 <script lang="ts">
   import BottomSheet from './BottomSheet.svelte';
   import PreviewFrame from './PreviewFrame.svelte';
-  import type { SubmitFunction } from '@sveltejs/kit';
-  import { enhance } from '$app/forms';
+  import { enhance, type SubmitFunction } from '$app/forms';
   import { beforeNavigate } from '$app/navigation';
   import { toast } from '$lib/client/toast.svelte';
   import { thumbUrl } from '$lib/client/api';
@@ -13,7 +12,7 @@
   let dirty = $state<string[]>([]), busy = $state(false);
   function edited(key:string) { if (!dirty.includes(key)) dirty = [...dirty,key]; }
   function guardUnload(e:BeforeUnloadEvent) { if(dirty.length) { e.preventDefault(); e.returnValue=''; } }
-  beforeNavigate(({cancel})=>{if(dirty.length && !window.confirm('Leave without saving your preparation notes?')) cancel();});
+  beforeNavigate(({cancel,shallow,type})=>{if(shallow&&type==='goto') return; if(dirty.length && !window.confirm('Leave without saving your preparation notes?')) cancel();});
   let previewKey = $state<string|null>(null);
   const reviewPhotos = $derived(work.photos.filter(p=>p.photoId));
   const previewIndex = $derived(reviewPhotos.findIndex(p=>p.key===previewKey));
@@ -23,7 +22,7 @@
   const submit = (key:string): SubmitFunction => ({cancel}) => {
     if(busy) {cancel();return;}
     busy=true;
-    return async ({result,update}: {result:import('@sveltejs/kit').ActionResult;update:(options?:{reset?:boolean;invalidateAll?:boolean})=>Promise<void>}) => {
+    return async ({result,update}: {result:import('$app/forms').ActionResult;update:(options?:{reset?:boolean;invalidateAll?:boolean})=>Promise<void>}) => {
       try {
         if(result.type==='error') { toast('Could not confirm the save. Your notes are still here; retry when connected.','error'); return; }
         if(result.type==='success') dirty=dirty.filter(k=>k!==key);

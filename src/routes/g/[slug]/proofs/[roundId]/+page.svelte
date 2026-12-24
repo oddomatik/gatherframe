@@ -3,7 +3,7 @@
  import { beforeNavigate } from '$app/navigation';
  let {data,form}=$props();let selected=$state<number[]>([]),notes=$state<Record<string,string>>({}),message=$state(''),dirty=$state(false),saving=$state(false);
  $effect(()=>{selected=[...data.round.selected];notes={...data.round.notes};message=data.round.message;dirty=false;});
- beforeNavigate(({cancel})=>{if(dirty&&!confirm('Leave without saving your selection draft?'))cancel();});
+ beforeNavigate(({cancel,shallow,type})=>{if(shallow&&type==='goto')return; if(dirty&&!confirm('Leave without saving your selection draft?'))cancel();});
 </script>
 <svelte:window onbeforeunload={e=>{if(dirty){e.preventDefault();e.returnValue='';}}} />
 <main class="album-home"><a class="button-quiet" href={`/g/${data.event.slug}/proofs`}>← Selection rounds</a><h1 class="mt-5 text-3xl font-semibold">{data.round.title}</h1><p class="mt-2">Status: <strong>{data.round.status}</strong></p><p class="mt-2 text-sm text-stone-600">Choose images and submit them to your photographer. This does not place an order or change your device favorites. Anyone with this invitation can edit its open rounds.</p>

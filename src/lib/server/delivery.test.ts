@@ -53,7 +53,7 @@ beforeEach(() => {
   db.update(schema.events).set({isPublished:1}).where(eq(schema.events.id,eventId)).run();
   galleryId=createCollection(eventId,'Visible collection');
   const values=new Map<string,string>([['pk_sid',`synthetic-visitor-${eventId}`]]);
-  cookies={get:n=>values.get(n),set:(n,v)=>{values.set(n,v);},delete:n=>{values.delete(n);},getAll:()=>[...values].map(([name,value])=>({name,value})),serialize:(n,v)=>`${n}=${v}`};
+  cookies={get:n=>values.get(n),set:(n,v)=>{values.set(n,v);},delete:n=>{values.delete(n);},getAll:()=>[...values].map(([name,value])=>({name,value})),serialize:(n,v)=>`${n}=${v}`,parse:str=>{const i=str.indexOf('=');return {name:str.slice(0,i),value:str.slice(i+1)};}};
   grantEventAccess(getEvent(eventId)!,values.get('pk_sid')!,cookies,true);
 });
 afterAll(async () => { await shutdownImages(); sqlite.close(); await fs.rm(env.dataDir,{recursive:true,force:true}); });

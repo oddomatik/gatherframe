@@ -20,6 +20,11 @@ import { coverImage,pruneCoverCache } from './cover-images';
 import { materializeObject } from './blob-store';
 import { mediaUrl, type MediaKind } from './media-access';
 import { GET } from '../../routes/media/[photoId]/[kind]/+server';
+// This suite rewrites the same source path with different bytes between tests. Sharp's
+// operation cache is keyed by path, so a decode can be served from the previous content
+// (observed: the file on disk was the 300x500 fixture while sharp reported the earlier
+// 2560x1709 source). Disable the cache so every decode reflects what is on disk.
+sharp.cache(false);
 const version='v2-'+'a'.repeat(64)+'-fixture';
 let event:typeof schema.events.$inferSelect,photoId:number,source:Buffer;
 const release=vi.fn(async()=>{});

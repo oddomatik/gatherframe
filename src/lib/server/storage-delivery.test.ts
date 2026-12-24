@@ -39,7 +39,8 @@ beforeEach(() => {
   const values = new Map<string, string>([['pk_sid', 'synthetic-visitor-12345']]);
   cookies = {
     get: (name) => values.get(name), set: (name, value) => { values.set(name, value); }, delete: (name) => { values.delete(name); },
-    getAll: () => [...values].map(([name, value]) => ({ name, value })), serialize: (name, value) => `${name}=${value}`
+    getAll: () => [...values].map(([name, value]) => ({ name, value })), serialize: (name, value) => `${name}=${value}`,
+    parse: (str) => { const i = str.indexOf('='); return { name: str.slice(0, i), value: str.slice(i + 1) }; }
   };
   grantEventAccess(event, values.get('pk_sid')!, cookies, true);
   vi.mocked(objectStat).mockResolvedValue({ size: bytes.length, sha256 });

@@ -11,7 +11,7 @@
   import CollectionBrowser from '$lib/components/CollectionBrowser.svelte';
   import PreviewFrame from '$lib/components/PreviewFrame.svelte';
   import { enhance } from '$app/forms';
-  import { afterNavigate, beforeNavigate, invalidateAll, replaceState } from '$app/navigation';
+  import { afterNavigate, beforeNavigate, goto, invalidateAll } from '$app/navigation';
   import { page } from '$app/state';
   import { onMount, tick, untrack } from 'svelte';
   import { toast } from '$lib/client/toast.svelte';
@@ -39,7 +39,7 @@
   type Panel = typeof allPanels[number]['key'];
   const panelFromHash = (hash: string): Panel => panels.find(p => `#project-${p.key}` === hash)?.key ?? 'photos';
   let activePanel = $state<Panel>(panelFromHash(page.url.hash));
-  afterNavigate(() => { activePanel = panelFromHash(window.location.hash); });
+  afterNavigate(({ shallow, type }) => { if (shallow && type === 'goto') return; activePanel = panelFromHash(window.location.hash); });
   $effect(() => { if (activePanel === 'pricing' && !data.event.orderingEnabled) activePanel = 'settings'; });
   let projectBar: HTMLElement;
   let barHeight = $state(120);
@@ -49,8 +49,8 @@
     if (next === activePanel) return;
     panelScroll[activePanel] = window.scrollY;
     activePanel = next;
-    const url = new URL(page.url); url.hash = `project-${next}`;
-    replaceState(url, page.state);
+    const url = new URL(page.url.href); url.hash = `project-${next}`;
+    goto(url, { shallow: true, replace: true, state: page.state });
     await tick();
     window.scrollTo({ top: panelScroll[next], behavior: 'instant' });
   }
