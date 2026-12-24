@@ -47,7 +47,7 @@
     "@tailwindcss/vite": "^4.1.13",
     "@types/archiver": "^6.0.3",
     "@types/better-sqlite3": "^7.6.13",
-    "@types/node": "^20.19.0",
+    "@types/node": "^22.20.8",
     "@types/nodemailer": "^6.4.17",
     "drizzle-kit": "^0.31.4",
     "svelte": "^5.39.0",
@@ -55,7 +55,7 @@
     "tailwindcss": "^4.1.13",
     "typescript": "^5.9.2",
     "vite": "^6.3.6",
-    "vitest": "^3.2.4"
+    "vitest": "^5.1.2"
   },
   "description": "Self-hosted photo galleries, collections, downloads and print-order workflow.",
   "license": "AGPL-3.0-only"
